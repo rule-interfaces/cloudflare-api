@@ -132,6 +132,14 @@ extension Cloudflare.API.Test.Unit {
     }
 
     @Test
+    func `an image file name is the text it is made from`() {
+        let literal: Cloudflare.Images.Image.Filename = "logo.png"
+
+        #expect(literal == Cloudflare.Images.Image.Filename(String("logo.png")))
+        #expect(literal.description == "logo.png")
+    }
+
+    @Test
     func `the MCP tools of the root are named by the path to each operation`() {
         let tools = ModelContextProtocol.Server.Tool.tools(of: Cloudflare.API.holding([], [], account: Self.account))
 
