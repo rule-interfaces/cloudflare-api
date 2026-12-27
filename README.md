@@ -8,11 +8,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Install
 
-- `.package(url: "https://github.com/rule-interfaces/cloudflare", branch: "main")`
-- `.product(name: "Cloudflare", package: "cloudflare")`
-- `.product(name: "Cloudflare HTTP Client", package: "cloudflare")`
-- `.product(name: "Cloudflare HTML", package: "cloudflare")`, which needs `traits: ["HTML"]` on the `.package` line
-- `.product(name: "Cloudflare Test Support", package: "cloudflare")`
+- `.package(url: "https://github.com/rule-interfaces/cloudflare-api", branch: "main")`
+- `.product(name: "Cloudflare", package: "cloudflare-api")`
+- `.product(name: "Cloudflare HTTP Client", package: "cloudflare-api")`
+- `.product(name: "Cloudflare HTML", package: "cloudflare-api")`, which needs `traits: ["HTML"]` on the `.package` line
+- `.product(name: "Cloudflare Test Support", package: "cloudflare-api")`
 
 ## Products
 

@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "cloudflare",
+    name: "cloudflare-api",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
