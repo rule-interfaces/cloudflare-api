@@ -4,7 +4,7 @@ public import HTTP_Router_JSON
 public import HTTP_Router_Reply
 public import JSON
 
-@frozen public enum Cloudflare {}
+public enum Cloudflare {}
 
 extension Cloudflare {
     public typealias Envelope<Value: JSON.Coding> = HTTP.Reply.Answer<HTTP.Reply.JSON<JSON.Object<Value>>, Cloudflare.Failure.Refusal>

@@ -1,3 +1,3 @@
 extension Cloudflare {
-    @frozen public enum Stream {}
+    public enum Stream {}
 }

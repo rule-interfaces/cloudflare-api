@@ -1,7 +1,6 @@
 public import Cloudflare
 
 extension Cloudflare.API {
-    @frozen
     public enum Laws {}
 }
 
