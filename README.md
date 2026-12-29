@@ -1,18 +1,44 @@
-# cloudflare
+# cloudflare-api
+
+An unofficial interface for the Cloudflare API. Not affiliated with or endorsed by Cloudflare.
 
 Cloudflare's API v4 as one typed interface: Stream and Images, each call one value, printed as a request and read back.
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/cloudflare-api", branch: "main")`
 - `.product(name: "Cloudflare", package: "cloudflare-api")`
-- `.product(name: "Cloudflare HTTP Client", package: "cloudflare-api")`
+- `.product(name: "Cloudflare HTTP Client", package: "cloudflare-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Cloudflare HTML", package: "cloudflare-api")`, which needs `traits: ["HTML"]` on the `.package` line
 - `.product(name: "Cloudflare Test Support", package: "cloudflare-api")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -56,6 +82,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Cloudflare.Images.API` (struct)
 - `Cloudflare.Images.API.Interface` (protocol)
 - `Cloudflare.Images.Image` (struct)
+- `Cloudflare.Images.Image.Filename` (struct)
 - `Cloudflare.Images.Image.ID` (struct)
 - `Cloudflare.Images.List` (struct)
 - `Cloudflare.Images.Page` (struct)
@@ -87,15 +114,15 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `Cloudflare.Images.API`
 
-- `list(account:_:)`: `GET /`
-- `upload(account:_:)`: `POST /`
+- `list(account:_:)`: `GET /client/v4/accounts/{account}/images/v1`
+- `upload(account:_:)`: `POST /client/v4/accounts/{account}/images/v1`
 
 ### `Cloudflare.Stream.API`
 
-- `copy(account:_:)`: `POST /`
-- `details(account:id:)`: `GET /`
-- `edit(account:id:_:)`: `POST /`
-- `list(account:_:)`: `GET /`
+- `copy(account:_:)`: `POST /client/v4/accounts/{account}/stream/copy`
+- `details(account:id:)`: `GET /client/v4/accounts/{account}/stream/{id}`
+- `edit(account:id:_:)`: `POST /client/v4/accounts/{account}/stream/{id}`
+- `list(account:_:)`: `GET /client/v4/accounts/{account}/stream`
 
 ## Laws
 
