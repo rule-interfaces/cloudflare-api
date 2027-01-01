@@ -2878,7 +2878,6 @@ let package = Package(
         .target(
             name: "Cloudflare",
             dependencies: [
-                .target(name: "Cloudflare Stream Player"),
                 .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types"),
                 .target(name: "Cloudflare Contracts 1"),
