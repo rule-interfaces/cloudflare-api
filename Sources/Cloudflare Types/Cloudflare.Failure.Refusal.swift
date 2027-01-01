@@ -40,16 +40,16 @@ extension Cloudflare.Failure.Refusal: Coding {
 
     public func serialize(_ output: Cloudflare.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
         guard case .refused(let errors, let status) = output else { throw .unprintable }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Envelope.coder.serialize(Envelope(success: false, errors: errors, error: nil), into: &text)
+            text = try Envelope.coder.serialize(Envelope(success: false, errors: errors, error: nil))
         } catch {
             throw .unprintable
         }
         buffer.status = status
         buffer.headers.remove(.contentType)
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
