@@ -1,0 +1,668 @@
+public import Cloudflare_Namespace
+public import Cloudflare_Types
+public import Cloudflare_Types_13
+public import Coder
+import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
+public import HTTP
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import IETF_RFC_3339
+import IETF_RFC_9110
+public import Interface
+import JSON
+import JSON_IETF_RFC_3339
+
+extension CloudflareContracts34.Radar.Http.Top.Ases {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct HttpProtocol: HttpProtocol.Interface, Sendable {
+        public protocol Interface {
+            func get(httpProtocol: String, _ query: CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery) async throws(Cloudflare.Failure) -> Cloudflare.RadarGetDnsTopAsesReply
+        }
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol: HTTP.Interface {}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "client/v4/radar/http/top/ases/http_protocol"
+        \.httpProtocol
+        HTTP.Query.form(CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.JSON<Cloudflare.RadarGetDnsTopAsesReply.Codec>, Cloudflare.Failure.Refusal> {
+        .init(HTTP.Reply.JSON(Cloudflare.RadarGetDnsTopAsesReply.coder), or: Cloudflare.Failure.Refusal(withinSuccess: true))
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol {
+    public enum Request {}
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int64?
+        public var name: [String]?
+        @Named("dateRange")
+        public var dateRange: [String]?
+        @Named("dateStart")
+        public var dateStart: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]?
+        @Named("dateEnd")
+        public var dateEnd: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]?
+        public var asn: [String]?
+        public var location: [String]?
+        public var continent: [String]?
+        @Named("geoId")
+        public var geoId: [String]?
+        @Named("asCategory")
+        public var asCategory: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.AsCategory]?
+        @Named("botClass")
+        public var botClass: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.BotClass]?
+        @Named("deviceType")
+        public var deviceType: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.DeviceType]?
+        @Named("httpVersion")
+        public var httpVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.HttpVersion]?
+        @Named("ipVersion")
+        public var ipVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.IpVersion]?
+        public var os: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.Os]?
+        @Named("tlsVersion")
+        public var tlsVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.TlsVersion]?
+        @Named("browserFamily")
+        public var browserFamily: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.BrowserFamily]?
+        public var format: CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.Format?
+
+        public init(
+            limit: Int64? = nil,
+            name: [String]? = nil,
+            dateRange: [String]? = nil,
+            dateStart: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]? = nil,
+            dateEnd: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]? = nil,
+            asn: [String]? = nil,
+            location: [String]? = nil,
+            continent: [String]? = nil,
+            geoId: [String]? = nil,
+            asCategory: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.AsCategory]? = nil,
+            botClass: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.BotClass]? = nil,
+            deviceType: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.DeviceType]? = nil,
+            httpVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.HttpVersion]? = nil,
+            ipVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.IpVersion]? = nil,
+            os: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.Os]? = nil,
+            tlsVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.TlsVersion]? = nil,
+            browserFamily: [CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.BrowserFamily]? = nil,
+            format: CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.Format? = nil
+        ) {
+            self.limit = limit
+            self.name = name
+            self.dateRange = dateRange
+            self.dateStart = dateStart
+            self.dateEnd = dateEnd
+            self.asn = asn
+            self.location = location
+            self.continent = continent
+            self.geoId = geoId
+            self.asCategory = asCategory
+            self.botClass = botClass
+            self.deviceType = deviceType
+            self.httpVersion = httpVersion
+            self.ipVersion = ipVersion
+            self.os = os
+            self.tlsVersion = tlsVersion
+            self.browserFamily = browserFamily
+            self.format = format
+        }
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.AsCategory {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.BotClass {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.DeviceType {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.HttpVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.IpVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.Os {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.TlsVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.BrowserFamily {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery.Format {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum AsCategory: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case accessIsp = "ACCESS_ISP"
+        case hostingCloudContent = "HOSTING_CLOUD_CONTENT"
+        case organization = "ORGANIZATION"
+        case unclassified = "UNCLASSIFIED"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum BotClass: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case likelyAutomated = "LIKELY_AUTOMATED"
+        case likelyHuman = "LIKELY_HUMAN"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum DeviceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case desktop = "DESKTOP"
+        case mobile = "MOBILE"
+        case other = "OTHER"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum HttpVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case httpv1 = "HTTPv1"
+        case httpv2 = "HTTPv2"
+        case httpv3 = "HTTPv3"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum IpVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ipv4 = "IPv4"
+        case ipv6 = "IPv6"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum Os: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case windows = "WINDOWS"
+        case macosx = "MACOSX"
+        case ios = "IOS"
+        case android = "ANDROID"
+        case chromeos = "CHROMEOS"
+        case linux = "LINUX"
+        case smartTv = "SMART_TV"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum TlsVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case tlsv10 = "TLSv1_0"
+        case tlsv11 = "TLSv1_1"
+        case tlsv12 = "TLSv1_2"
+        case tlsv13 = "TLSv1_3"
+        case tlsvQuic = "TLSvQUIC"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum BrowserFamily: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chrome = "CHROME"
+        case edge = "EDGE"
+        case firefox = "FIREFOX"
+        case safari = "SAFARI"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpProtocol.Request.GetQuery {
+    public enum Format: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case json = "JSON"
+        case csv = "CSV"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct HttpVersion: HttpVersion.Interface, Sendable {
+        public protocol Interface {
+            func get(httpVersion: String, _ query: CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery) async throws(Cloudflare.Failure) -> Cloudflare.RadarGetDnsTopAsesReply
+        }
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion: HTTP.Interface {}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "client/v4/radar/http/top/ases/http_version"
+        \.httpVersion
+        HTTP.Query.form(CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.JSON<Cloudflare.RadarGetDnsTopAsesReply.Codec>, Cloudflare.Failure.Refusal> {
+        .init(HTTP.Reply.JSON(Cloudflare.RadarGetDnsTopAsesReply.coder), or: Cloudflare.Failure.Refusal(withinSuccess: true))
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion {
+    public enum Request {}
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int64?
+        public var name: [String]?
+        @Named("dateRange")
+        public var dateRange: [String]?
+        @Named("dateStart")
+        public var dateStart: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]?
+        @Named("dateEnd")
+        public var dateEnd: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]?
+        public var asn: [String]?
+        public var location: [String]?
+        public var continent: [String]?
+        @Named("geoId")
+        public var geoId: [String]?
+        @Named("asCategory")
+        public var asCategory: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.AsCategory]?
+        @Named("botClass")
+        public var botClass: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.BotClass]?
+        @Named("deviceType")
+        public var deviceType: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.DeviceType]?
+        @Named("httpProtocol")
+        public var httpProtocol: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.HttpProtocol]?
+        @Named("ipVersion")
+        public var ipVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.IpVersion]?
+        public var os: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.Os]?
+        @Named("tlsVersion")
+        public var tlsVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.TlsVersion]?
+        @Named("browserFamily")
+        public var browserFamily: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.BrowserFamily]?
+        public var format: CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.Format?
+
+        public init(
+            limit: Int64? = nil,
+            name: [String]? = nil,
+            dateRange: [String]? = nil,
+            dateStart: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]? = nil,
+            dateEnd: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]? = nil,
+            asn: [String]? = nil,
+            location: [String]? = nil,
+            continent: [String]? = nil,
+            geoId: [String]? = nil,
+            asCategory: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.AsCategory]? = nil,
+            botClass: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.BotClass]? = nil,
+            deviceType: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.DeviceType]? = nil,
+            httpProtocol: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.HttpProtocol]? = nil,
+            ipVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.IpVersion]? = nil,
+            os: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.Os]? = nil,
+            tlsVersion: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.TlsVersion]? = nil,
+            browserFamily: [CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.BrowserFamily]? = nil,
+            format: CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.Format? = nil
+        ) {
+            self.limit = limit
+            self.name = name
+            self.dateRange = dateRange
+            self.dateStart = dateStart
+            self.dateEnd = dateEnd
+            self.asn = asn
+            self.location = location
+            self.continent = continent
+            self.geoId = geoId
+            self.asCategory = asCategory
+            self.botClass = botClass
+            self.deviceType = deviceType
+            self.httpProtocol = httpProtocol
+            self.ipVersion = ipVersion
+            self.os = os
+            self.tlsVersion = tlsVersion
+            self.browserFamily = browserFamily
+            self.format = format
+        }
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.AsCategory {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.BotClass {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.DeviceType {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.HttpProtocol {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.IpVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.Os {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.TlsVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.BrowserFamily {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery.Format {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum AsCategory: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case accessIsp = "ACCESS_ISP"
+        case hostingCloudContent = "HOSTING_CLOUD_CONTENT"
+        case organization = "ORGANIZATION"
+        case unclassified = "UNCLASSIFIED"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum BotClass: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case likelyAutomated = "LIKELY_AUTOMATED"
+        case likelyHuman = "LIKELY_HUMAN"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum DeviceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case desktop = "DESKTOP"
+        case mobile = "MOBILE"
+        case other = "OTHER"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum HttpProtocol: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case http = "HTTP"
+        case https = "HTTPS"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum IpVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ipv4 = "IPv4"
+        case ipv6 = "IPv6"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum Os: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case windows = "WINDOWS"
+        case macosx = "MACOSX"
+        case ios = "IOS"
+        case android = "ANDROID"
+        case chromeos = "CHROMEOS"
+        case linux = "LINUX"
+        case smartTv = "SMART_TV"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum TlsVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case tlsv10 = "TLSv1_0"
+        case tlsv11 = "TLSv1_1"
+        case tlsv12 = "TLSv1_2"
+        case tlsv13 = "TLSv1_3"
+        case tlsvQuic = "TLSvQUIC"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum BrowserFamily: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chrome = "CHROME"
+        case edge = "EDGE"
+        case firefox = "FIREFOX"
+        case safari = "SAFARI"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.HttpVersion.Request.GetQuery {
+    public enum Format: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case json = "JSON"
+        case csv = "CSV"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct IpVersion: IpVersion.Interface, Sendable {
+        public protocol Interface {
+            func get(ipVersion: String, _ query: CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery) async throws(Cloudflare.Failure) -> Cloudflare.RadarGetDnsTopAsesReply
+        }
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion: HTTP.Interface {}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "client/v4/radar/http/top/ases/ip_version"
+        \.ipVersion
+        HTTP.Query.form(CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.self)
+    }
+
+    public static var reply: HTTP.Reply.Answer<HTTP.Reply.JSON<Cloudflare.RadarGetDnsTopAsesReply.Codec>, Cloudflare.Failure.Refusal> {
+        .init(HTTP.Reply.JSON(Cloudflare.RadarGetDnsTopAsesReply.coder), or: Cloudflare.Failure.Refusal(withinSuccess: true))
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion {
+    public enum Request {}
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var limit: Int64?
+        public var name: [String]?
+        @Named("dateRange")
+        public var dateRange: [String]?
+        @Named("dateStart")
+        public var dateStart: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]?
+        @Named("dateEnd")
+        public var dateEnd: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]?
+        public var asn: [String]?
+        public var location: [String]?
+        public var continent: [String]?
+        @Named("geoId")
+        public var geoId: [String]?
+        @Named("asCategory")
+        public var asCategory: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.AsCategory]?
+        @Named("botClass")
+        public var botClass: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.BotClass]?
+        @Named("deviceType")
+        public var deviceType: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.DeviceType]?
+        @Named("httpProtocol")
+        public var httpProtocol: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.HttpProtocol]?
+        @Named("httpVersion")
+        public var httpVersion: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.HttpVersion]?
+        public var os: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.Os]?
+        @Named("tlsVersion")
+        public var tlsVersion: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.TlsVersion]?
+        @Named("browserFamily")
+        public var browserFamily: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.BrowserFamily]?
+        public var format: CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.Format?
+
+        public init(
+            limit: Int64? = nil,
+            name: [String]? = nil,
+            dateRange: [String]? = nil,
+            dateStart: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]? = nil,
+            dateEnd: [Coder::Coder.Text<IETF.RFC.`3339`.DateTime>]? = nil,
+            asn: [String]? = nil,
+            location: [String]? = nil,
+            continent: [String]? = nil,
+            geoId: [String]? = nil,
+            asCategory: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.AsCategory]? = nil,
+            botClass: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.BotClass]? = nil,
+            deviceType: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.DeviceType]? = nil,
+            httpProtocol: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.HttpProtocol]? = nil,
+            httpVersion: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.HttpVersion]? = nil,
+            os: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.Os]? = nil,
+            tlsVersion: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.TlsVersion]? = nil,
+            browserFamily: [CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.BrowserFamily]? = nil,
+            format: CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.Format? = nil
+        ) {
+            self.limit = limit
+            self.name = name
+            self.dateRange = dateRange
+            self.dateStart = dateStart
+            self.dateEnd = dateEnd
+            self.asn = asn
+            self.location = location
+            self.continent = continent
+            self.geoId = geoId
+            self.asCategory = asCategory
+            self.botClass = botClass
+            self.deviceType = deviceType
+            self.httpProtocol = httpProtocol
+            self.httpVersion = httpVersion
+            self.os = os
+            self.tlsVersion = tlsVersion
+            self.browserFamily = browserFamily
+            self.format = format
+        }
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.AsCategory {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.BotClass {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.DeviceType {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.HttpProtocol {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.HttpVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.Os {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.TlsVersion {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.BrowserFamily {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery.Format {
+    public var description: String { rawValue }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum AsCategory: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case accessIsp = "ACCESS_ISP"
+        case hostingCloudContent = "HOSTING_CLOUD_CONTENT"
+        case organization = "ORGANIZATION"
+        case unclassified = "UNCLASSIFIED"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum BotClass: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case likelyAutomated = "LIKELY_AUTOMATED"
+        case likelyHuman = "LIKELY_HUMAN"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum DeviceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case desktop = "DESKTOP"
+        case mobile = "MOBILE"
+        case other = "OTHER"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum HttpProtocol: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case http = "HTTP"
+        case https = "HTTPS"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum HttpVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case httpv1 = "HTTPv1"
+        case httpv2 = "HTTPv2"
+        case httpv3 = "HTTPv3"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum Os: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case windows = "WINDOWS"
+        case macosx = "MACOSX"
+        case ios = "IOS"
+        case android = "ANDROID"
+        case chromeos = "CHROMEOS"
+        case linux = "LINUX"
+        case smartTv = "SMART_TV"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum TlsVersion: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case tlsv10 = "TLSv1_0"
+        case tlsv11 = "TLSv1_1"
+        case tlsv12 = "TLSv1_2"
+        case tlsv13 = "TLSv1_3"
+        case tlsvQuic = "TLSvQUIC"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum BrowserFamily: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chrome = "CHROME"
+        case edge = "EDGE"
+        case firefox = "FIREFOX"
+        case safari = "SAFARI"
+    }
+}
+
+extension CloudflareContracts34.Radar.Http.Top.Ases.IpVersion.Request.GetQuery {
+    public enum Format: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case json = "JSON"
+        case csv = "CSV"
+    }
+}

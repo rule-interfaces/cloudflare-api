@@ -1,0 +1,42 @@
+public import Cloudflare_Namespace
+public import IETF_RFC_3986
+import Product_Macro
+
+extension Cloudflare.Stream {
+    @Memberwise
+    @frozen public struct Player: Hashable {
+        public var subdomain: String
+        public var video: String
+        public var start: UInt?
+        public var poster: IETF.RFC.`3986`.URI?
+        public var ad: IETF.RFC.`3986`.URI?
+        public var autoplay: Bool = false
+
+    }
+}
+
+extension Cloudflare.Stream.Player {
+    public func address() throws(IETF.RFC.`3986`.Error) -> IETF.RFC.`3986`.URI {
+        let label = subdomain.utf8
+        guard
+            !label.isEmpty, label.first != UInt8(ascii: "-"), label.last != UInt8(ascii: "-"),
+            label.allSatisfy(Self.label.contains)
+        else { throw .invalidComponent(subdomain) }
+        guard !video.isEmpty else { throw .invalidComponent(video) }
+        var query: [String] = []
+        if autoplay { query.append("autoplay=true") }
+        if let poster { query.append("poster=" + Self.encoded(poster.value)) }
+        if let start, start > 0 { query.append("startTime=" + String(start)) }
+        if let ad { query.append("ad-url=" + Self.encoded(ad.value)) }
+        let path = "https://" + subdomain + ".cloudflarestream.com/" + Self.encoded(video) + "/iframe"
+        return try IETF.RFC.`3986`.URI(query.isEmpty ? path : path + "?" + query.joined(separator: "&"))
+    }
+
+    private static let label = IETF.RFC.`3986`.ByteSet(
+        ascii: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-"
+    )
+
+    private static func encoded(_ text: String) -> String {
+        String(decoding: IETF.RFC.`3986`.percentEncode(Array(text.utf8), allowing: .unreserved), as: UTF8.self)
+    }
+}

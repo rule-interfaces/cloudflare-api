@@ -128,3 +128,14 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 - `Cloudflare.API.Laws.answers(_:_:at:as:)`
 - `Cloudflare.API.Laws.reads(_:)`
+
+## Left out
+
+- The addresses of a K2 stream (`produce`, `subscriptions`) are on a host of the stream's own. Make a client whose origin is the stream's `endpoint` for them; a client of `Cloudflare.client(token:over:)` sends them to Cloudflare's API, which does not know them.
+- The parts of an upload of Worker assets, and of the source of a Worker that is read back, have names the caller or the Worker chose, so both are given as the bytes of the whole form with its media type.
+
+## Notice
+
+`Tests/Fixtures/openapi.json` is Cloudflare's own description of its API, copied unchanged from [cloudflare/api-schemas](https://github.com/cloudflare/api-schemas/tree/5b7e5e40d09236fa349b19b67c6947831286bfc9). It keeps its own licence, the BSD 3-Clause Licence in `Tests/Fixtures/LICENSE-BSD-3-Clause`; the licences of this package cover only what we add.
+
+`swift run --traits Generator "Cloudflare Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.

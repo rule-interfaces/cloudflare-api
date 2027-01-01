@@ -1,5 +1,5 @@
 #if HTML
-    public import Cloudflare
+    public import Cloudflare_Stream_Player
 
     extension Cloudflare.Stream.Player {
         public enum Hook {}

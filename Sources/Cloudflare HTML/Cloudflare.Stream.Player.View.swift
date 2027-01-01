@@ -1,5 +1,5 @@
 #if HTML
-    public import Cloudflare
+    public import Cloudflare_Stream_Player
     public import HTML
 
     extension Cloudflare.Stream.Player {
