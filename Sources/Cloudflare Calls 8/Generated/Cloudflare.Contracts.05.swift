@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Cloudflare_Calls_1
 public import Cloudflare_Calls_2
@@ -15,8 +16,6 @@ public import Cloudflare_Types_3
 public import Cloudflare_Types_4
 public import Cloudflare_Types_8
 public import Coder
-public import HTTP
-public import HTTP_Router_Interface
 public import IETF_RFC_3339
 
 extension Cloudflare.Path.Account {
@@ -428,7 +427,7 @@ extension Cloudflare.Path.Account.Queue.Metrics {
         try await self.contract.accounts.queues.metrics.get(accountId: self.accountId, queueId: self.queueId)
     }
 
-    public func getStream() async throws(Cloudflare.Failure) -> HTTP.Stream<Cloudflare.MqQueueMetrics, Cloudflare.Failure> {
+    public func getStream() async throws(Cloudflare.Failure) -> Async.Sequence.Witness<Cloudflare.MqQueueMetrics, Cloudflare.Failure> {
         try await self.contract.accounts.queues.metrics.getStream(accountId: self.accountId, queueId: self.queueId)
     }
 }

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Contracts_42
 public import Cloudflare_Contracts_43
 public import Cloudflare_Contracts_44
@@ -462,7 +463,7 @@ extension Cloudflare.Path.Analytics.Sql {
     }
 
     @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func getStream(query: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func getStream(query: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.analytics.sql.getStream(CloudflareContracts42.Analytics.Sql.Request.GetQuery(query: query))
     }
 
@@ -482,7 +483,7 @@ extension Cloudflare.Path.Analytics.Sql {
         params: CloudflareContracts42.Analytics.Sql.Request.Create.Params? = nil,
         scope: Cloudflare.AnalyticsSqlSqlQueryScope? = nil,
         timeRange: CloudflareContracts42.Analytics.Sql.Request.Create.TimeRange? = nil
-    ) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.analytics.sql.createStream(CloudflareContracts42.Analytics.Sql.Request.Create(query: query, params: params, scope: scope, timeRange: timeRange))
     }
 
@@ -490,7 +491,9 @@ extension Cloudflare.Path.Analytics.Sql {
     public func createText(_ request: String) async throws(Cloudflare.Failure) -> CloudflareContracts42.Analytics.Sql.Reply.CreateText { try await self.contract.analytics.sql.createText(request) }
 
     @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func createTextStream(_ request: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> { try await self.contract.analytics.sql.createTextStream(request) }
+    public func createTextStream(_ request: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
+        try await self.contract.analytics.sql.createTextStream(request)
+    }
 }
 
 extension Cloudflare.Path.Analytics.Sql {

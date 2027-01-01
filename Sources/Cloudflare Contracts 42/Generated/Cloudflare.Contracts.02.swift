@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_1
@@ -99,11 +100,11 @@ extension CloudflareContracts42.Analytics {
     public struct Sql: Sql.Interface, Sendable {
         public protocol Interface {
             var introspection: CloudflareContracts42.Analytics.Sql.Introspection { get }
-            func getStream(_ query: CloudflareContracts42.Analytics.Sql.Request.GetQuery) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func getStream(_ query: CloudflareContracts42.Analytics.Sql.Request.GetQuery) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func get(_ query: CloudflareContracts42.Analytics.Sql.Request.GetQuery) async throws(Cloudflare.Failure) -> CloudflareContracts42.Analytics.Sql.Reply.Get
-            func createStream(_ request: CloudflareContracts42.Analytics.Sql.Request.Create) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func createStream(_ request: CloudflareContracts42.Analytics.Sql.Request.Create) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func create(_ request: CloudflareContracts42.Analytics.Sql.Request.Create) async throws(Cloudflare.Failure) -> CloudflareContracts42.Analytics.Sql.Reply.Create
-            func createTextStream(_ request: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func createTextStream(_ request: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func createText(_ request: String) async throws(Cloudflare.Failure) -> CloudflareContracts42.Analytics.Sql.Reply.CreateText
         }
     }

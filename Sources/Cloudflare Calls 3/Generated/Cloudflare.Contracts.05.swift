@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Cloudflare_Calls_1
 public import Cloudflare_Calls_2
@@ -11,7 +12,6 @@ public import Cloudflare_Types_13
 public import Cloudflare_Types_6
 public import Coder
 public import HTTP
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 public import IETF_RFC_3339
 public import IETF_RFC_3986
@@ -33,7 +33,7 @@ extension Cloudflare.Path.Account.Analytics.Sql {
         try await self.contract.accounts.analytics.sql.get(accountId: self.accountId, CloudflareContracts13.Accounts.Analytics.Sql.Request.GetQuery(query: query))
     }
 
-    public func getStream(query: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func getStream(query: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.analytics.sql.getStream(accountId: self.accountId, CloudflareContracts13.Accounts.Analytics.Sql.Request.GetQuery(query: query))
     }
 
@@ -54,7 +54,7 @@ extension Cloudflare.Path.Account.Analytics.Sql {
         params: CloudflareContracts13.Accounts.Analytics.Sql.Request.Create.Params? = nil,
         scope: Cloudflare.AnalyticsSqlSqlQueryScope? = nil,
         timeRange: CloudflareContracts13.Accounts.Analytics.Sql.Request.Create.TimeRange? = nil
-    ) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.analytics.sql.createStream(
             accountId: self.accountId,
             CloudflareContracts13.Accounts.Analytics.Sql.Request.Create(query: query, params: params, scope: scope, timeRange: timeRange)
@@ -65,7 +65,7 @@ extension Cloudflare.Path.Account.Analytics.Sql {
         try await self.contract.accounts.analytics.sql.createText(accountId: self.accountId, request)
     }
 
-    public func createTextStream(_ request: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func createTextStream(_ request: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.analytics.sql.createTextStream(accountId: self.accountId, request)
     }
 }
@@ -190,7 +190,7 @@ extension Cloudflare.Path.Account.AnalyticsEngine.Sql {
         try await self.contract.accounts.analyticsEngine.sql.get(accountId: self.accountId, CloudflareContracts13.Accounts.AnalyticsEngine.Sql.Request.GetQuery(query: query)).body
     }
 
-    public func getStream(query: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func getStream(query: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.analyticsEngine.sql.getStream(accountId: self.accountId, CloudflareContracts13.Accounts.AnalyticsEngine.Sql.Request.GetQuery(query: query))
     }
 
@@ -198,7 +198,7 @@ extension Cloudflare.Path.Account.AnalyticsEngine.Sql {
         try await self.contract.accounts.analyticsEngine.sql.create(accountId: self.accountId, request).body
     }
 
-    public func createStream(_ request: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func createStream(_ request: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.analyticsEngine.sql.createStream(accountId: self.accountId, request)
     }
 

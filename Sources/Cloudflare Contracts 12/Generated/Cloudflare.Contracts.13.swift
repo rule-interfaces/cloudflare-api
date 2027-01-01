@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_3
@@ -19,7 +20,7 @@ extension CloudflareContracts12.Accounts.Ai.V1.Chat {
             func createStream(
                 accountId: String,
                 _ request: CloudflareContracts12.Accounts.Ai.V1.Chat.Completions.Request.Create
-            ) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func create(
                 accountId: String,
                 _ request: CloudflareContracts12.Accounts.Ai.V1.Chat.Completions.Request.Create

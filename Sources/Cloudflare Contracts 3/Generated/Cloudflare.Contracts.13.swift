@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_2
@@ -306,7 +307,7 @@ extension CloudflareContracts3.Accounts.CloudforceOne.V2.Collections {
                 accountId: String,
                 collectionId: String,
                 _ query: CloudflareContracts3.Accounts.CloudforceOne.V2.Collections.Export.Request.GetQuery
-            ) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func get(accountId: String, collectionId: String, _ query: CloudflareContracts3.Accounts.CloudforceOne.V2.Collections.Export.Request.GetQuery) async throws(Cloudflare.Failure) -> String
         }
     }

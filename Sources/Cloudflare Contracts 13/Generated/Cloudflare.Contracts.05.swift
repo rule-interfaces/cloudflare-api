@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_1
@@ -235,17 +236,23 @@ extension CloudflareContracts13.Accounts.Analytics {
     public struct Sql: Sql.Interface, Sendable {
         public protocol Interface {
             var introspection: CloudflareContracts13.Accounts.Analytics.Sql.Introspection { get }
-            func getStream(accountId: String, _ query: CloudflareContracts13.Accounts.Analytics.Sql.Request.GetQuery) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func getStream(
+                accountId: String,
+                _ query: CloudflareContracts13.Accounts.Analytics.Sql.Request.GetQuery
+            ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func get(
                 accountId: String,
                 _ query: CloudflareContracts13.Accounts.Analytics.Sql.Request.GetQuery
             ) async throws(Cloudflare.Failure) -> CloudflareContracts13.Accounts.Analytics.Sql.Reply.Get
-            func createStream(accountId: String, _ request: CloudflareContracts13.Accounts.Analytics.Sql.Request.Create) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func createStream(
+                accountId: String,
+                _ request: CloudflareContracts13.Accounts.Analytics.Sql.Request.Create
+            ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func create(
                 accountId: String,
                 _ request: CloudflareContracts13.Accounts.Analytics.Sql.Request.Create
             ) async throws(Cloudflare.Failure) -> CloudflareContracts13.Accounts.Analytics.Sql.Reply.Create
-            func createTextStream(accountId: String, _ request: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func createTextStream(accountId: String, _ request: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func createText(accountId: String, _ request: String) async throws(Cloudflare.Failure) -> CloudflareContracts13.Accounts.Analytics.Sql.Reply.CreateText
         }
     }

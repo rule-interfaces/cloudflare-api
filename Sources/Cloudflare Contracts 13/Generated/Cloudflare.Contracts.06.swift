@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Cloudflare_Namespace
 public import Cloudflare_Types
@@ -36,12 +37,15 @@ extension CloudflareContracts13.Accounts.AnalyticsEngine {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Sql: Sql.Interface, Sendable {
         public protocol Interface {
-            func getStream(accountId: String, _ query: CloudflareContracts13.Accounts.AnalyticsEngine.Sql.Request.GetQuery) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func getStream(
+                accountId: String,
+                _ query: CloudflareContracts13.Accounts.AnalyticsEngine.Sql.Request.GetQuery
+            ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func get(
                 accountId: String,
                 _ query: CloudflareContracts13.Accounts.AnalyticsEngine.Sql.Request.GetQuery
             ) async throws(Cloudflare.Failure) -> HTTP.Reply.Message<CloudflareContracts13.Accounts.AnalyticsEngine.Sql.Reply.GetHeaders, Cloudflare.AnalyticsEngineJsonFormatResponse>
-            func createStream(accountId: String, _ request: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func createStream(accountId: String, _ request: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func create(
                 accountId: String,
                 _ request: String

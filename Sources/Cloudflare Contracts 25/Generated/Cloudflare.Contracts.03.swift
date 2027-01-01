@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_11
@@ -158,7 +159,7 @@ extension CloudflareContracts25.Accounts.Queues {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Metrics: Metrics.Interface, Sendable {
         public protocol Interface {
-            func getStream(accountId: String, queueId: String) async throws(Cloudflare.Failure) -> HTTP.Stream<Cloudflare.MqQueueMetrics, Cloudflare.Failure>
+            func getStream(accountId: String, queueId: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<Cloudflare.MqQueueMetrics, Cloudflare.Failure>
             func get(accountId: String, queueId: String) async throws(Cloudflare.Failure) -> CloudflareContracts25.Accounts.Queues.Metrics.Reply.Get
         }
     }

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import Cloudflare_Calls_1
 public import Cloudflare_Calls_2
@@ -10,7 +11,6 @@ public import Cloudflare_Types_6
 public import Coder
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
 public import IETF_RFC_9562
 public import JSON
@@ -568,7 +568,7 @@ extension Cloudflare.Path.Account.Ai.V1.Chat.Completions {
     public func createStream(
         messages: [CloudflareContracts12.Accounts.Ai.V1.Chat.Completions.Request.Create.Messages],
         model: String
-    ) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.ai.v1.chat.completions.createStream(
             accountId: self.accountId,
             CloudflareContracts12.Accounts.Ai.V1.Chat.Completions.Request.Create(messages: messages, model: model)
@@ -615,7 +615,7 @@ extension Cloudflare.Path.Account.Ai.V1.Messages {
         )
     }
 
-    public func createStream(maxTokens: Int64, messages: [JSON], model: String) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func createStream(maxTokens: Int64, messages: [JSON], model: String) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.ai.v1.messages.createStream(
             accountId: self.accountId,
             CloudflareContracts12.Accounts.Ai.V1.Messages.Request.Create(maxTokens: maxTokens, messages: messages, model: model)
@@ -652,7 +652,7 @@ extension Cloudflare.Path.Account.Ai.V1.Responses {
         model: String? = nil,
         previousResponseId: String? = nil,
         store: Bool? = nil
-    ) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.ai.v1.responses.createStream(
             accountId: self.accountId,
             CloudflareContracts12.Accounts.Ai.V1.Responses.Request.Create(input: input, model: model, previousResponseId: previousResponseId, store: store)

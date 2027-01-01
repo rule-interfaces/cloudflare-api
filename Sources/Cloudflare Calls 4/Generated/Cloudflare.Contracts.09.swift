@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Calls_1
 public import Cloudflare_Calls_2
 public import Cloudflare_Calls_3
@@ -14,8 +15,6 @@ public import Cloudflare_Types_3
 public import Cloudflare_Types_7
 public import Cloudflare_Types_8
 public import Coder
-public import HTTP
-public import HTTP_Router_Interface
 public import IETF_RFC_3339
 public import IETF_RFC_9562
 public import JSON
@@ -227,7 +226,7 @@ extension Cloudflare.Path.Account.CloudforceOne.V2.Collection.Export {
         )
     }
 
-    public func getStream(includeIds: Bool? = nil) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure> {
+    public func getStream(includeIds: Bool? = nil) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure> {
         try await self.contract.accounts.cloudforceOne.v2.collections.export.getStream(
             accountId: self.accountId,
             collectionId: self.collectionId,

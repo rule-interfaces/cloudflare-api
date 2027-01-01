@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import HTTP
@@ -129,7 +130,10 @@ extension CloudflareContracts12.Accounts.Ai.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Messages: Messages.Interface, Sendable {
         public protocol Interface {
-            func createStream(accountId: String, _ request: CloudflareContracts12.Accounts.Ai.V1.Messages.Request.Create) async throws(Cloudflare.Failure) -> HTTP.Stream<JSON, Cloudflare.Failure>
+            func createStream(
+                accountId: String,
+                _ request: CloudflareContracts12.Accounts.Ai.V1.Messages.Request.Create
+            ) async throws(Cloudflare.Failure) -> Async.Sequence.Witness<JSON, Cloudflare.Failure>
             func create(
                 accountId: String,
                 _ request: CloudflareContracts12.Accounts.Ai.V1.Messages.Request.Create
