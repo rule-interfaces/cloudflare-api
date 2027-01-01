@@ -1,7 +1,8 @@
 import Cloudflare
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Cloudflare User Tests` {
     @Test
     func `the public import alone makes a call, names its arguments and reads its reply`() async throws {

@@ -78,6 +78,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -2995,6 +2996,7 @@ let package = Package(
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -3009,7 +3011,8 @@ let package = Package(
         .testTarget(
             name: "Cloudflare User Tests",
             dependencies: [
-                .target(name: "Cloudflare")
+                .target(name: "Cloudflare"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

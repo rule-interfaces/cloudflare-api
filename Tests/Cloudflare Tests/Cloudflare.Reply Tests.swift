@@ -1,7 +1,8 @@
 import Cloudflare
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Cloudflare.Reply Tests` {
     @Test
     func `an answer of the API is read from its result, past the members the description does not hold`() async throws {

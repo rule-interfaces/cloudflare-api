@@ -1,8 +1,9 @@
 import Cloudflare
 import Cloudflare_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Cloudflare.Failure Tests` {
     @Test
     func `an error status is a refusal with Cloudflare's errors, and so is success false`() async {

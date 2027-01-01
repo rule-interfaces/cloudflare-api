@@ -1,8 +1,9 @@
 import Cloudflare
 import Cloudflare_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Cloudflare.API Tests` {
     static let account = "a1"
     static let api = Cloudflare.API.holding([.invented(1), .invented(2)], images: [.invented(1), .invented(2), .invented(3)], account: account)

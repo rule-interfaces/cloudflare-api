@@ -9,6 +9,7 @@
     import HTTP_Router_Interface
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Cloudflare {
@@ -20,7 +21,7 @@
     }
 
     extension Cloudflare.Test.Integration {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the root built with a token sends each call to Cloudflare's origin with the token`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
