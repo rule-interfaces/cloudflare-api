@@ -1,5 +1,5 @@
 import Byte
-public import Cloudflare_Namespace
+public import Cloudflare_Types_1
 public import Coder
 public import HTTP
 public import HTTP_Router

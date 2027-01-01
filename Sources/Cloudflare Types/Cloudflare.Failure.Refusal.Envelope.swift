@@ -1,4 +1,4 @@
-import Cloudflare_Namespace
+import Cloudflare_Types_1
 import Cloudflare_Types_7
 import Coder_Macros
 import JSON

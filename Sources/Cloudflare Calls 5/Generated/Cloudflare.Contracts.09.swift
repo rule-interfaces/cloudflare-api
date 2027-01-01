@@ -3,8 +3,6 @@ public import Cloudflare_Calls_2
 import Cloudflare_Contracts_47
 import Cloudflare_Contracts_48
 public import Cloudflare_Contracts_6
-public import Cloudflare_Namespace
-public import Cloudflare_Types
 public import Cloudflare_Types_2
 public import Coder
 public import IETF_RFC_3339

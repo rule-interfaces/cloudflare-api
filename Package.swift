@@ -27,7 +27,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "Form", "JSON", "Multipart", "Stream"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Interface", "Form", "JSON", "Multipart", "Stream"]),
         .package(
             url: "https://github.com/rule-codes/http-client",
             branch: "main",
@@ -85,7 +85,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 1",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Domain", package: "domain"),
@@ -110,7 +109,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 2",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -133,7 +131,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 3",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -161,7 +158,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 4",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -182,7 +178,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 5",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -207,7 +202,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 6",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -233,7 +227,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 7",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -263,7 +256,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 8",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -291,7 +283,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 9",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -319,7 +310,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 10",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -342,7 +332,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 11",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -372,7 +361,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 12",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -402,7 +390,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 13",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -434,7 +421,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types 14",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -462,7 +448,6 @@ let package = Package(
         .target(
             name: "Cloudflare Types",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -499,7 +484,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 1",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -546,7 +530,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 2",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -588,7 +571,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 3",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -630,7 +612,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 4",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -671,7 +652,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 5",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 7"),
                 .target(name: "Cloudflare Types 10"),
@@ -699,7 +679,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 6",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 4"),
                 .target(name: "Cloudflare Types 7"),
@@ -730,7 +709,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 7",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -763,7 +741,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 8",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -803,7 +780,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 9",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -847,7 +823,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 10",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -894,7 +869,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 11",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -938,7 +912,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 12",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -980,7 +953,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 13",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1028,7 +1000,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 14",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1075,7 +1046,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 15",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1118,7 +1088,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 16",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1165,7 +1134,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 17",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1205,7 +1173,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 18",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 4"),
                 .target(name: "Cloudflare Types 6"),
@@ -1241,7 +1208,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 19",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1287,7 +1253,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 20",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1324,7 +1289,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 21",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1363,7 +1327,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 22",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1403,7 +1366,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 23",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1446,7 +1408,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 24",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1487,7 +1448,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 25",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1522,7 +1482,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 26",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1562,7 +1521,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 27",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
                 .target(name: "Cloudflare Types 7"),
@@ -1595,7 +1553,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 28",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1637,7 +1594,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 29",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1676,7 +1632,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 30",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1716,7 +1671,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 31",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1747,7 +1701,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 32",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1780,7 +1733,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 33",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -1815,7 +1767,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 34",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 11"),
                 .target(name: "Cloudflare Types 13"),
@@ -1842,7 +1793,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 35",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 4"),
@@ -1878,7 +1828,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 36",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -1919,7 +1868,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 37",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 4"),
@@ -1961,7 +1909,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 38",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -2000,7 +1947,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 39",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2036,7 +1982,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 40",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 4"),
                 .target(name: "Cloudflare Types 7"),
@@ -2073,7 +2018,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 41",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2112,7 +2056,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 42",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 4"),
@@ -2158,7 +2101,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 43",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2203,7 +2145,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 44",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2246,7 +2187,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 45",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
                 .target(name: "Cloudflare Types 7"),
@@ -2285,7 +2225,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 46",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 4"),
                 .target(name: "Cloudflare Types 7"),
                 .target(name: "Cloudflare Types 8"),
@@ -2315,7 +2254,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 47",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 4"),
@@ -2377,7 +2315,6 @@ let package = Package(
         .target(
             name: "Cloudflare Contracts 48",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 6"),
                 .target(name: "Cloudflare Types 11"),
@@ -2426,7 +2363,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 1",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2498,7 +2434,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 2",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2544,7 +2479,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 3",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2589,7 +2523,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 4",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2637,7 +2570,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 5",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2680,7 +2612,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 6",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2728,7 +2659,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 7",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 3"),
                 .target(name: "Cloudflare Types 4"),
@@ -2774,7 +2704,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 8",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2833,7 +2762,6 @@ let package = Package(
         .target(
             name: "Cloudflare Calls 9",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types 1"),
                 .target(name: "Cloudflare Types 2"),
                 .target(name: "Cloudflare Types 3"),
@@ -2878,7 +2806,6 @@ let package = Package(
         .target(
             name: "Cloudflare",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
                 .target(name: "Cloudflare Types"),
                 .target(name: "Cloudflare Contracts 1"),
                 .target(name: "Cloudflare Contracts 2"),
@@ -2947,11 +2874,10 @@ let package = Package(
                 .product(name: "JSON IETF RFC 3986", package: "json"),
             ]
         ),
-        .target(name: "Cloudflare Namespace"),
         .target(
             name: "Cloudflare Stream Player",
             dependencies: [
-                .target(name: "Cloudflare Namespace"),
+                .target(name: "Cloudflare Types 1"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Product Macro", package: "product"),
             ]

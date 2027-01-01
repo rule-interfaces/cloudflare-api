@@ -1,6 +1,5 @@
 public import Async_Sequence
 public import Byte
-public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_4
 public import Cloudflare_Types_6

@@ -1,4 +1,3 @@
-public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Form
 public import Form_Macros

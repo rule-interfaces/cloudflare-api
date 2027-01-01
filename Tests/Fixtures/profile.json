@@ -1,6 +1,5 @@
 {
   "namespace": "Cloudflare",
-  "outer": "Cloudflare Namespace",
   "shared": true,
   "paths": {
     "/accounts/{account_id}/access/ai-controls/mcp/portals/{id}": "/accounts/{account_id}/access/ai-controls/mcp/portals/{portal_id}",

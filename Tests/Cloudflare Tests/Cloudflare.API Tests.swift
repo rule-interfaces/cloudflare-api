@@ -6,19 +6,19 @@ import Testing
 @Suite(.hang)
 struct `Cloudflare.API Tests` {
     static let account = "a1"
-    static let api = Cloudflare.API.holding([.invented(1), .invented(2)], images: [.invented(1), .invented(2), .invented(3)], account: account)
+    static let api = Cloudflare.API.holding([.invented("v1"), .invented("v2")], images: [.invented("i1"), .invented("i2"), .invented("i3")], account: account)
 
     @Test
     func `the served fake answers each call as the implementation does`() async throws {
         let cloudflare = Cloudflare.Path(Cloudflare.API(sending: Cloudflare.API.served(Self.api))).account(Self.account)
-        #expect(try await cloudflare.stream("v1").get().result == .invented(1))
+        #expect(try await cloudflare.stream("v1").get().result == .invented("v1"))
         #expect(try await cloudflare.stream.list(asc: false).result?.map(\.uid) == ["v2", "v1"])
         let edited = try await cloudflare.stream("v1").update(meta: ["episode": 1]).result
         #expect(edited?.meta == ["episode": 1])
-        #expect(edited?.publicDetails == Cloudflare.StreamVideos.invented(1).publicDetails)
+        #expect(edited?.publicDetails == Cloudflare.StreamVideos.invented("v1").publicDetails)
         #expect(try await cloudflare.stream.copy.create(url: .init(text: "https://example.com/e3.mp4")).result?.uid == "v3")
         let images = Cloudflare.API(sending: Cloudflare.API.served(Self.api)).accounts.images.v1
-        #expect(try await images.list(accountId: Self.account, .init(page: 2, perPage: 2)).result.images == [.invented(3)])
+        #expect(try await images.list(accountId: Self.account, .init(page: 2, perPage: 2)).result.images == [.invented("i3")])
         let image = try await cloudflare.images.v1.create(metadata: .init(["episode": "1"]), url: "https://example.com/logo.png").result
         #expect(image.filename == "logo.png" && image.meta == ["episode": "1"])
         await #expect(throws: Cloudflare.Failure.missing) { try await cloudflare.stream("v9").get() }

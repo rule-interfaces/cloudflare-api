@@ -1,4 +1,3 @@
-public import Cloudflare_Namespace
 public import Cloudflare_Types_1
 public import Coder
 public import IETF_RFC_3339

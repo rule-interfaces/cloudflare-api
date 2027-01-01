@@ -1,5 +1,4 @@
 public import Byte
-public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import Cloudflare_Types_4
 import Coder_Macros

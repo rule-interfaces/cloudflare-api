@@ -1,7 +1,5 @@
 public import Cloudflare_Contracts_2
 public import Cloudflare_Contracts_3
-public import Cloudflare_Namespace
-public import Cloudflare_Types
 public import Cloudflare_Types_2
 public import Cloudflare_Types_4
 public import Coder

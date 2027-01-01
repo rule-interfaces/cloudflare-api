@@ -1,4 +1,4 @@
-public import Cloudflare_Namespace
+public import Cloudflare_Types_1
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Interface

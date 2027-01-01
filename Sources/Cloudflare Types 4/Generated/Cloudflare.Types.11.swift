@@ -1,4 +1,4 @@
-public import Cloudflare_Namespace
+public import Cloudflare_Types_1
 public import Coder
 import Coder_Macros
 public import Email

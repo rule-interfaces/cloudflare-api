@@ -1,5 +1,4 @@
 public import Async_Sequence
-public import Cloudflare_Namespace
 public import Cloudflare_Types
 public import HTTP
 import HTTP_Router

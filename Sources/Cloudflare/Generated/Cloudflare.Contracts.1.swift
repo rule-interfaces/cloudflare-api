@@ -1,8 +1,6 @@
 public import Cloudflare_Calls_1
 public import Cloudflare_Calls_9
 public import Cloudflare_Contracts_45
-public import Cloudflare_Namespace
-public import Cloudflare_Types
 
 extension Cloudflare.Path.Scope.Ruleset.RulesetVersion {
     public struct RuleTag: Sendable {

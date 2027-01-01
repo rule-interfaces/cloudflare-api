@@ -1,4 +1,3 @@
-public import Cloudflare_Namespace
 public import Form
 
 extension Cloudflare {

@@ -1,4 +1,3 @@
-public import Cloudflare_Namespace
 import Coder_Macros
 public import JSON
 public import JSON_Macros

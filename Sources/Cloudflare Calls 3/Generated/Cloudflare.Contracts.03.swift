@@ -4,8 +4,6 @@ public import Cloudflare_Calls_1
 public import Cloudflare_Calls_2
 public import Cloudflare_Contracts_12
 import Cloudflare_Contracts_48
-public import Cloudflare_Namespace
-public import Cloudflare_Types
 public import Cloudflare_Types_1
 public import Cloudflare_Types_6
 public import Coder

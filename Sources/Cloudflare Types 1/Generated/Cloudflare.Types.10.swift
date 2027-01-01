@@ -1,4 +1,3 @@
-public import Cloudflare_Namespace
 public import Coder
 public import Email
 import Email_JSON
