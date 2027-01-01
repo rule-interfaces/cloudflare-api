@@ -3019,7 +3019,7 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Cloudflare User Tests",
+            name: "Cloudflare Integration Tests",
             dependencies: [
                 .target(name: "Cloudflare"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),

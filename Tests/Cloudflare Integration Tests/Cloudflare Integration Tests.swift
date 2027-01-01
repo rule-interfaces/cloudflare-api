@@ -3,7 +3,7 @@ import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite(.hang)
-struct `Cloudflare User Tests` {
+struct `Cloudflare Integration Tests` {
     @Test
     func `the public import alone makes a call, names its arguments and reads its reply`() async throws {
         let cloudflare = Cloudflare.Path(
