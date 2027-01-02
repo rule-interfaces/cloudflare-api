@@ -36,6 +36,13 @@ struct `Cloudflare.API Tests` {
     }
 
     @Test
+    func `a call on the root is recorded as the root's call`() async {
+        let accounts = Interface.Path<Cloudflare.API, Cloudflare.API>.root.appending(Cloudflare.API.Structure.accounts.self)
+        let stream = accounts.appending(Cloudflare.API.Accounts.Structure.stream.self)
+        #expect(await Cloudflare.API.Laws.recorded(Cloudflare.API.Accounts.Stream.Get.self, .init(accountId: "a1", identifier: "v1"), at: stream, as: Self.api))
+    }
+
+    @Test
     func `every request is read back as the call it was made from`() throws {
         #expect(try Cloudflare.API.Laws.reads(.accounts(.stream(.get(accountId: "a1", identifier: "v1")))))
         #expect(try Cloudflare.API.Laws.reads(.accounts(.stream(.list(accountId: "a1", .init(asc: false, limit: 50))))))
